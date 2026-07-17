@@ -3,34 +3,25 @@
 # ============================== ==============================
 # 1. Common Variables
 # ============================== ==============================
+
 variable "project_name" {
+  description = "Platform project name"
   type        = string
-  description = "project title"
 }
 
 variable "project_owner" {
+  description = "Platform owner"
   type        = string
-  description = "name of project owner"
 }
 
 variable "project_owner_email" {
+  description = "Platform owner email"
   type        = string
-  description = "email with which to contact project owner"
 }
 
 # ============================== ==============================
 # 2. Server Variables
 # ============================== ==============================
-
-variable "azure_subscription_id" {
-  type        = string
-  description = "target subscription id for provisioning cloud resources"
-}
-
-variable "azure_tenant_id" {
-  type        = string
-  description = "azure active directory tenant id"
-}
 
 variable "region_short" {
   type        = string
@@ -54,13 +45,12 @@ variable "environment" {
 
 }
 
-variable "deploy_locally" {
-  type        = bool
-  description = "toggle to switch deploy target routing between local k3s, kind etc & cloud nodes"
+variable "instance_id" {
+  type        = string
+  description = "numerical index identifier for resource uniqueness (e.g 001)"
 }
 
-
-variable "instance_numeric" {
+variable "azure_region" {
   type        = string
   description = "numerical index identifier for resource uniqueness (e.g 001)"
 }

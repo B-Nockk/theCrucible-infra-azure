@@ -11,7 +11,7 @@ module "common" {
   deploy_locally        = var.deploy_locally
   azure_subscription_id = var.azure_subscription_id
   azure_tenant_id       = var.azure_tenant_id
-  instance_numeric      = var.instance_numeric
+  instance_id           = var.instance_id
 }
 
 resource "azurerm_linux_virtual_machine" "vm" {
