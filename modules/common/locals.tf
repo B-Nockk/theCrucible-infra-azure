@@ -1,10 +1,10 @@
-locals {
-  common_tags = {
-    project_name  = var.project_name
-    project_owner = var.project_owner
-    environment   = var.environment
-    managed_by    = "Terraform"
-  }
+# modules/common/locals.tf
 
-  naming_prefix = "${var.project_name}-${var.environment}-${var.region_short}"
+locals {
+
+  platform = {
+    terraform  = true
+    cloud      = "Azure"
+    managed_by = "Platform Engineering"
+  }
 }
