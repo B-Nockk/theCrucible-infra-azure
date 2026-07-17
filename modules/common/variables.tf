@@ -32,6 +32,19 @@ variable "instance_numeric" {
   description = "numerical index identifier for resource uniqueness (e.g 001)"
 }
 
+variable "environment" {
+  type        = string
+  description = "active operating environment"
+  validation {
+    condition = contains(
+      ["dev", "prod", "staging", "local"],
+      var.environment
+    )
+    error_message = "invalid environment variable. Must be one of `dev`, `prod`, `staging`, `local`"
+  }
+
+}
+
 # ============================== ==============================
 # 3. Networking Variables
 # ============================== ==============================
