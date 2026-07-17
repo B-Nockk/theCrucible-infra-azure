@@ -1,11 +1,5 @@
 # environments/dev/providers.tf
-
-# ============================== ==============================
-# Azure provider Features declaration
-# ============================== ==============================
 provider "azurerm" {
-  subscription_id = "12345"
-  tenant_id       = "12345"
 
   features {
     resource_group {
@@ -27,7 +21,3 @@ provider "azurerm" {
     }
   }
 }
-
-# ============================== ==============================
-# Conditional/local overrides
-# ============================== ==============================
