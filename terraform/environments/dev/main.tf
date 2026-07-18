@@ -14,13 +14,7 @@ module "resource_group" {
   source = "../../modules/resource_group"
 
   # name     = "${module.common.resource_type_token.resource_group}-${module.common.resource_identifier}-${var.instance_id}"
-  name = format(
-    "%s-%s-%s",
-    module.common.resource_type_token.resource_group,
-    module.common.resource_identifier,
-    var.instance_id
-  )
-
+  name     = module.common.resource_computed_names.resource_group
   location = var.azure_region
   tags     = module.common.common_tags
 }
