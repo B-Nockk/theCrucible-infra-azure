@@ -1,0 +1,41 @@
+# terraform/modules/network/variables.tf
+# ============================== ==============================
+# 1. Server & environment Variables
+# ============================== ==============================
+
+variable "resource_group_name" {
+  description = "Target resource group name."
+  type        = string
+}
+
+variable "location" {
+  description = "Azure region."
+  type        = string
+}
+
+# ============================== ==============================
+# 2. network & resource Variables
+# ============================== ==============================
+
+variable "address_space" {
+  description = "VNet CIDR blocks."
+  type        = list(string)
+}
+
+variable "common_tags" {
+  description = "Platform standard tags."
+  type        = map(string)
+}
+
+variable "resource_computed_names" {
+  description = "Enterprise resource naming catalogue."
+
+  type = object({
+    virtual_network   = string
+    public_subnet     = string
+    private_subnet    = string
+    management_subnet = string
+    public_nsg        = string
+    private_nsg       = string
+  })
+}

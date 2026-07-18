@@ -5,18 +5,23 @@ set -euo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
-source "$PROJECT_ROOT/config/terraform-backend.env"
+CONFIG_DIR="$PROJECT_ROOT/config"
+TERRAFORM_BACKEND_ENV="$CONFIG_DIR/terraform-backend.env"
+AZURE_PROVIDERS_FILE="$CONFIG_DIR/azure-providers.conf"
 
-REQUIRED_PROVIDERS=(
-    Microsoft.Resources
-    Microsoft.Storage
-    Microsoft.Network
-    Microsoft.Compute
-    Microsoft.ManagedIdentity
-    Microsoft.KeyVault
-    Microsoft.Insights
-    Microsoft.RecoveryServices
-)
+source "$TERRAFORM_BACKEND_ENV"
+
+# (
+#     Microsoft.Resources
+#     Microsoft.Storage
+#     Microsoft.Network
+#     Microsoft.Compute
+#     Microsoft.ManagedIdentity
+#     Microsoft.KeyVault
+#     Microsoft.Insights
+#     Microsoft.RecoveryServices
+#     Microsoft.network
+# )
 
 ################################################################################
 # Utility Functions
@@ -46,8 +51,6 @@ subscription_name() {
 subscription_id() {
     az account show --query id -o tsv
 }
-
-# scripts/terraform-backend.sh
 
 ensure_provider_registered() {
 
@@ -159,9 +162,10 @@ ensure_container() {
 }
 
 create_backend() {
-    for provider in "${REQUIRED_PROVIDERS[@]}"; do
+    while read -r provider
+    do
         ensure_provider_registered "$provider"
-    done
+    done < "$AZURE_PROVIDERS_FILE"
     ensure_resource_group
     ensure_storage_account
     ensure_container

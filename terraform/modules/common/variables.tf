@@ -1,4 +1,4 @@
-# modules/common/variables.tf
+# terraform/modules/common/variables.tf
 
 variable "project_name" {
   description = "Platform project name"
@@ -32,4 +32,9 @@ variable "environment" {
 variable "region_short" {
   description = "Azure region abbreviation"
   type        = string
+}
+
+variable "instance_id" {
+  type        = string
+  description = "numerical index identifier for resource uniqueness (e.g 001)"
 }

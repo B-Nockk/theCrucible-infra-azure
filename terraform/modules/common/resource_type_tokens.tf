@@ -2,7 +2,7 @@
 
 locals {
 
-  naming = {
+  resource_type_token = {
     resource_group          = "rg"
     virtual_network         = "vnet"
     subnet                  = "snet"
@@ -20,9 +20,9 @@ locals {
     load_balancer           = "lb"
   }
 
-  naming_prefix = join("-", [
-    var.project_name,
-    var.environment,
-    var.region_short
-  ])
+  # naming_prefix = join("-", [
+  #   var.project_name,
+  #   var.environment,
+  #   var.region_short
+  # ])
 }
