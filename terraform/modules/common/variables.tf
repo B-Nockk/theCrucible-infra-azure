@@ -1,4 +1,4 @@
-# modules/common/variables.tf
+# terraform/modules/common/variables.tf
 
 variable "project_name" {
   description = "Platform project name"

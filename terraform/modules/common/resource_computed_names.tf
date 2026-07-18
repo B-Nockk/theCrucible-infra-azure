@@ -8,7 +8,7 @@ locals {
     managed_by = "Platform Engineering"
   }
 
-  resource_names = {
+  resource_computed_names = {
 
     resource_group = join("-", [
       local.resource_type_token.resource_group,

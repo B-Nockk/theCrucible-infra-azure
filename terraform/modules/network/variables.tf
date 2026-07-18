@@ -27,7 +27,7 @@ variable "common_tags" {
   type        = map(string)
 }
 
-variable "resource_names" {
+variable "resource_computed_names" {
   description = "Enterprise resource naming catalogue."
 
   type = object({

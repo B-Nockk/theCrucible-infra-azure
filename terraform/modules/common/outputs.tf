@@ -13,9 +13,9 @@ output "azure_regions" {
   value = local.azure_regions
 }
 
-output "resource_names" {
+output "resource_computed_names" {
   description = "Enterprise naming catalogue for all Azure resources."
-  value       = local.resource_names
+  value       = local.resource_computed_names
 }
 
 output "resource_type_token" {
