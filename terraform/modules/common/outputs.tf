@@ -4,17 +4,9 @@ output "common_tags" {
   value = local.common_tags
 }
 
-# output "naming" {
-#   value = local.naming
-# }
 
-output "resource_names" {
-  description = "Enterprise resource naming catalogue."
-  value       = local.resource_names
-}
-
-output "naming_prefix" {
-  value = local.naming_prefix
+output "resource_identifier" {
+  value = local.resource_identifier
 }
 
 output "azure_regions" {
@@ -24,4 +16,9 @@ output "azure_regions" {
 output "resource_names" {
   description = "Enterprise naming catalogue for all Azure resources."
   value       = local.resource_names
+}
+
+output "resource_type_token" {
+  description = "Azure resource naming abbreviations."
+  value       = local.resource_type_token
 }

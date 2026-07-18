@@ -1,4 +1,4 @@
-# environments/dev/main.tf
+# terraform/environments/dev/main.tf
 module "common" {
   source = "../../modules/common"
 
@@ -29,9 +29,9 @@ module "network" {
 
   source = "../../modules/network"
 
-  resource_group_name = module.resource_group.name
+  resource_names      = module.common.resource_names
   location            = module.resource_group.location
+  resource_group_name = module.resource_group.name
   address_space       = var.address_space
   common_tags         = module.common.common_tags
-  resource_type_token = module.common.resource_type_token
 }

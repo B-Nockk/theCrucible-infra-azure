@@ -1,4 +1,4 @@
-# environments/dev/variables.tf
+# terraform/environments/dev/variables.tf
 
 # ============================== ==============================
 # 1. Common Variables

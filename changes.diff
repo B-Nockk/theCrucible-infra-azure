@@ -1,0 +1,131 @@
+diff --git a/terraform/environments/dev/main.tf b/terraform/environments/dev/main.tf
+index 27461e6..e2f0159 100644
+--- a/terraform/environments/dev/main.tf
++++ b/terraform/environments/dev/main.tf
+@@ -13,10 +13,10 @@ module "common" {
+ module "resource_group" {
+   source = "../../modules/resource_group"
+ 
+-  # name     = "${module.common.naming.resource_group}-${module.common.naming_prefix}-${var.instance_id}"
++  # name     = "${module.common.resource_type_token.resource_group}-${module.common.naming_prefix}-${var.instance_id}"
+   name = format(
+     "%s-%s-%s",
+-    module.common.naming.resource_group,
++    module.common.resource_type_token.resource_group,
+     module.common.naming_prefix,
+     var.instance_id
+   )
+@@ -33,5 +33,5 @@ module "network" {
+   location            = module.resource_group.location
+   address_space       = var.address_space
+   common_tags         = module.common.common_tags
+-  resource_names      = module.common.resource_names
++  resource_type_token = module.common.resource_type_token
+ }
+diff --git a/terraform/modules/common/locals.tf b/terraform/modules/common/locals.tf
+index 03e963c..42ea5f6 100644
+--- a/terraform/modules/common/locals.tf
++++ b/terraform/modules/common/locals.tf
+@@ -11,41 +11,41 @@ locals {
+   resource_names = {
+ 
+     resource_group = join("-", [
+-      local.resource_names.resource_group,
++      local.resource_type_token.resource_group,
+       local.resource_identifier
+     ])
+ 
+     virtual_network = join("-", [
+-      local.resource_names.virtual_network,
++      local.resource_type_token.virtual_network,
+       local.resource_identifier
+     ])
+ 
+     public_subnet = join("-", [
+-      local.resource_names.subnet,
++      local.resource_type_token.subnet,
+       "public",
+       local.resource_identifier
+     ])
+ 
+     private_subnet = join("-", [
+-      local.resource_names.subnet,
++      local.resource_type_token.subnet,
+       "private",
+       local.resource_identifier
+     ])
+ 
+     management_subnet = join("-", [
+-      local.resource_names.subnet,
++      local.resource_type_token.subnet,
+       "management",
+       local.resource_identifier
+     ])
+ 
+     public_nsg = join("-", [
+-      local.resource_names.network_security_group,
++      local.resource_type_token.network_security_group,
+       "public",
+       local.resource_identifier
+     ])
+ 
+     private_nsg = join("-", [
+-      local.resource_names.network_security_group,
++      local.resource_type_token.network_security_group,
+       "private",
+       local.resource_identifier
+     ])
+diff --git a/terraform/modules/common/naming.tf b/terraform/modules/common/naming.tf
+index a0e91e9..8389737 100644
+--- a/terraform/modules/common/naming.tf
++++ b/terraform/modules/common/naming.tf
+@@ -2,7 +2,7 @@
+ 
+ locals {
+ 
+-  resource_names = {
++  resource_type_token = {
+     resource_group          = "rg"
+     virtual_network         = "vnet"
+     subnet                  = "snet"
+diff --git a/terraform/modules/common/outputs.tf b/terraform/modules/common/outputs.tf
+index 4376220..12819c5 100644
+--- a/terraform/modules/common/outputs.tf
++++ b/terraform/modules/common/outputs.tf
+@@ -4,14 +4,6 @@ output "common_tags" {
+   value = local.common_tags
+ }
+ 
+-# output "naming" {
+-#   value = local.naming
+-# }
+-
+-output "resource_names" {
+-  description = "Enterprise resource naming catalogue."
+-  value       = local.resource_names
+-}
+ 
+ output "naming_prefix" {
+   value = local.naming_prefix
+@@ -25,3 +17,8 @@ output "resource_names" {
+   description = "Enterprise naming catalogue for all Azure resources."
+   value       = local.resource_names
+ }
++
++output "resource_type_token" {
++  description = "Azure resource naming abbreviations."
++  value       = local.resource_type_token
++}
+diff --git a/terraform/modules/network/variables.tf b/terraform/modules/network/variables.tf
+index 4cd48b9..92b83ab 100644
+--- a/terraform/modules/network/variables.tf
++++ b/terraform/modules/network/variables.tf
+@@ -27,7 +27,7 @@ variable "common_tags" {
+   type        = map(string)
+ }
+ 
+-variable "resource_names" {
++variable "resource_type_token" {
+   description = "Enterprise resource naming catalogue."
+ 
+   type = object({
