@@ -63,3 +63,13 @@ variable "address_space" {
   description = "VNet CIDR block (Primary VNet address space.)"
   type        = list(string)
 }
+
+variable "network" {
+  type = object({
+    address_space = list(string)
+    subnets = map(object({
+      address_prefix = string
+    }))
+  })
+  description = "The corporate network layout specifying the core address spaces and isolated subnet scopes."
+}

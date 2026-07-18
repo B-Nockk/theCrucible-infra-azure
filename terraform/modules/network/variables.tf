@@ -39,3 +39,13 @@ variable "resource_computed_names" {
     private_nsg       = string
   })
 }
+
+variable "network" {
+  description = "Complete virtual network configuration."
+  type = object({
+    address_space = list(string)
+    subnets = map(object({
+      address_prefix = string
+    }))
+  })
+}
