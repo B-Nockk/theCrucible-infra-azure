@@ -1,4 +1,4 @@
-# modules/common/naming.tf
+# terraform/modules/common/naming.tf
 
 locals {
 

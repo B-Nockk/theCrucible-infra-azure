@@ -7,6 +7,17 @@ PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 source "$PROJECT_ROOT/config/terraform-backend.env"
 
+REQUIRED_PROVIDERS=(
+    Microsoft.Resources
+    Microsoft.Storage
+    Microsoft.Network
+    Microsoft.Compute
+    Microsoft.ManagedIdentity
+    Microsoft.KeyVault
+    Microsoft.Insights
+    Microsoft.RecoveryServices
+)
+
 ################################################################################
 # Utility Functions
 ################################################################################
@@ -148,7 +159,9 @@ ensure_container() {
 }
 
 create_backend() {
-    ensure_provider_registered Microsoft.Storage
+    for provider in "${REQUIRED_PROVIDERS[@]}"; do
+        ensure_provider_registered "$provider"
+    done
     ensure_resource_group
     ensure_storage_account
     ensure_container
