@@ -13,11 +13,11 @@ module "common" {
 module "resource_group" {
   source = "../../modules/resource_group"
 
-  # name     = "${module.common.naming.resource_group}-${module.common.naming_prefix}-${var.instance_id}"
+  # name     = "${module.common.resource_type_token.resource_group}-${module.common.resource_identifier}-${var.instance_id}"
   name = format(
     "%s-%s-%s",
-    module.common.naming.resource_group,
-    module.common.naming_prefix,
+    module.common.resource_type_token.resource_group,
+    module.common.resource_identifier,
     var.instance_id
   )
 
@@ -33,5 +33,5 @@ module "network" {
   location            = module.resource_group.location
   address_space       = var.address_space
   common_tags         = module.common.common_tags
-  resource_names      = module.common.resource_names
+  resource_type_token = module.common.resource_type_token
 }
