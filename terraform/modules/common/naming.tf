@@ -2,7 +2,7 @@
 
 locals {
 
-  naming = {
+  resource_names = {
     resource_group          = "rg"
     virtual_network         = "vnet"
     subnet                  = "snet"

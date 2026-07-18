@@ -11,41 +11,41 @@ locals {
   resource_names = {
 
     resource_group = join("-", [
-      local.naming.resource_group,
+      local.resource_names.resource_group,
       local.resource_identifier
     ])
 
     virtual_network = join("-", [
-      local.naming.virtual_network,
+      local.resource_names.virtual_network,
       local.resource_identifier
     ])
 
     public_subnet = join("-", [
-      local.naming.subnet,
+      local.resource_names.subnet,
       "public",
       local.resource_identifier
     ])
 
     private_subnet = join("-", [
-      local.naming.subnet,
+      local.resource_names.subnet,
       "private",
       local.resource_identifier
     ])
 
     management_subnet = join("-", [
-      local.naming.subnet,
+      local.resource_names.subnet,
       "management",
       local.resource_identifier
     ])
 
     public_nsg = join("-", [
-      local.naming.network_security_group,
+      local.resource_names.network_security_group,
       "public",
       local.resource_identifier
     ])
 
     private_nsg = join("-", [
-      local.naming.network_security_group,
+      local.resource_names.network_security_group,
       "private",
       local.resource_identifier
     ])

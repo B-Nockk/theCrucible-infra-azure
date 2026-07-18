@@ -4,8 +4,13 @@ output "common_tags" {
   value = local.common_tags
 }
 
-output "naming" {
-  value = local.naming
+# output "naming" {
+#   value = local.naming
+# }
+
+output "resource_names" {
+  description = "Enterprise resource naming catalogue."
+  value       = local.resource_names
 }
 
 output "naming_prefix" {

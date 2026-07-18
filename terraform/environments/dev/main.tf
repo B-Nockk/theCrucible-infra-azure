@@ -31,16 +31,7 @@ module "network" {
 
   resource_group_name = module.resource_group.name
   location            = module.resource_group.location
-
   address_space       = var.address_space
-  project_owner_email = var.project_owner_email
-  project_owner       = var.project_owner
-
-  common_tags = module.common.common_tags
-
-  project_name = var.project_name
-  environment  = var.environment
-  region_short = var.region_short
-  instance_id  = var.instance_id
-
+  common_tags         = module.common.common_tags
+  resource_names      = module.common.resource_names
 }
