@@ -54,3 +54,12 @@ variable "azure_region" {
   type        = string
   description = "numerical index identifier for resource uniqueness (e.g 001)"
 }
+
+# ============================== ==============================
+# 4. Environment Variables
+# ============================== ==============================
+
+variable "address_space" {
+  description = "VNet CIDR block (Primary VNet address space.)"
+  type        = list(string)
+}

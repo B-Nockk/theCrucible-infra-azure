@@ -14,3 +14,11 @@ output "location" {
   description = "Deployment location"
   value       = module.resource_group.location
 }
+
+output "virtual_network_name" {
+  value = module.network.name
+}
+
+output "virtual_network_id" {
+  value = module.network.id
+}
