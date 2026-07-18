@@ -93,33 +93,34 @@ ensure_resource_group() {
         echo "Creating Resource Group..."
         az group create \
             --name "$RESOURCE_GROUP" \
-            --location "$LOCATION" \
+            --location "$AZURE_REGION" \
             --output table
     fi
 
 }
 
-ensure_storage_account() {
+ensure_container() {
 
-    if az storage account show \
-        --resource-group "$RESOURCE_GROUP" \
-        --name "$STORAGE_ACCOUNT" >/dev/null 2>&1; then
+    if az storage container exists \
+        --name "$CONTAINER" \
+        --account-name "$STORAGE_ACCOUNT" \
+        --auth-mode login \
+        --query exists \
+        --output tsv | grep -q true; then
 
-        echo "✓ Storage Account exists"
+        echo "✓ Backend container exists"
 
-    else
+        return
 
-        echo "Creating Storage Account..."
-
-        az storage account create \
-            --resource-group "$RESOURCE_GROUP" \
-            --name "$STORAGE_ACCOUNT" \
-            --location "$LOCATION" \
-            --sku Standard_LRS \
-            --kind StorageV2 \
-            --output table
     fi
 
+    echo "Creating backend container..."
+
+    az storage container create \
+        --name "$CONTAINER" \
+        --account-name "$STORAGE_ACCOUNT" \
+        --auth-mode login \
+        --output table
 }
 
 ensure_container() {
