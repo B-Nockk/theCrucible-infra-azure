@@ -99,6 +99,29 @@ ensure_resource_group() {
 
 }
 
+ensure_storage_account() {
+
+    if az storage account show \
+        --resource-group "$RESOURCE_GROUP" \
+        --name "$STORAGE_ACCOUNT" >/dev/null 2>&1; then
+
+        echo "✓ Storage Account exists"
+
+    else
+
+        echo "Creating Storage Account..."
+
+        az storage account create \
+            --resource-group "$RESOURCE_GROUP" \
+            --name "$STORAGE_ACCOUNT" \
+            --location "$AZURE_REGION" \
+            --sku Standard_LRS \
+            --kind StorageV2 \
+            --output table
+    fi
+
+}
+
 ensure_container() {
 
     if az storage container exists \
@@ -121,25 +144,6 @@ ensure_container() {
         --account-name "$STORAGE_ACCOUNT" \
         --auth-mode login \
         --output table
-}
-
-ensure_container() {
-
-    local key
-
-    key=$(az storage account keys list \
-        --resource-group "$RESOURCE_GROUP" \
-        --account-name "$STORAGE_ACCOUNT" \
-        --query '[0].value' \
-        -o tsv)
-
-    az storage container create \
-        --name "$CONTAINER" \
-        --account-name "$STORAGE_ACCOUNT" \
-        --account-key "$key" \
-        --output table >/dev/null
-
-    echo "✓ Backend container ready"
 
 }
 
