@@ -15,3 +15,8 @@ output "naming_prefix" {
 output "azure_regions" {
   value = local.azure_regions
 }
+
+output "resource_names" {
+  description = "Enterprise naming catalogue for all Azure resources."
+  value       = local.resource_names
+}

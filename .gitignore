@@ -20,6 +20,8 @@
 *.tfstate.*
 
 # Crash log dumps generated if a provider or binary panics
+logs
+*.log
 crash.log
 crash.*.log
 
