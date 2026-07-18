@@ -13,6 +13,7 @@
 	plan \
 	apply \
 	destroy \
+	unlock \
 	validate \
 	fmt \
 	output \
@@ -70,6 +71,11 @@ help:
 	@echo "  graph"
 	@echo "  clean"
 	@echo ""
+	@echo "  unlock"
+	@echo " Force Unlock Remote State"
+	@echo " Usage:"
+	@echo " make unlock ENV=dev LOCK_ID=<lock-id>"
+	@echo ""
 
 ################################################################################
 # Terraform Commands
@@ -82,7 +88,7 @@ init:
 		$(ENV_DIR) \
 		$(BACKEND_CONFIG)
 
-plan: validate
+plan:
 	cd $(ENV_DIR) && $(TF) plan -out=$(PLAN)
 
 apply:
@@ -90,6 +96,13 @@ apply:
 
 destroy:
 	cd $(ENV_DIR) && $(TF) destroy
+
+unlock:
+	ifndef LOCK_ID
+		$(error Please specify LOCK_ID=<terraform-lock-id>)
+	endif
+
+		cd $(ENV_DIR) && $(TF) force-unlock $(LOCK_ID)
 
 validate:
 	cd $(ENV_DIR) && $(TF) validate

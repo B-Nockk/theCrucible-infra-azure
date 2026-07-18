@@ -1,0 +1,109 @@
+❯ make init
+
+make -C platform_tooling init
+make[1]: Entering directory '/home/nockk/devops/terraform/azure-infra/platform_tooling'
+
+Initializing environment: dev
+
+Upgrading modules...
+- common in ../../modules/common
+- resource_group in ../../modules/resource_group
+Initializing provider plugins found in the configuration...
+- Finding latest version of hashicorp/azurerm...
+- Installing hashicorp/azurerm v4.81.0...
+- Installed hashicorp/azurerm v4.81.0 (signed by HashiCorp)
+
+Initializing the backend...
+
+Successfully configured the backend "azurerm"! Terraform will automatically
+use this backend unless the backend configuration changes.
+
+Initializing provider plugins found in the state...
+
+Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+
+Initialization complete.
+make[1]: Leaving directory '/home/nockk/devops/terraform/azure-infra/platform_tooling'
+
+#######################################################################################
+#######################################################################################
+
+❯ make plan ENV=dev
+make -C platform_tooling plan
+make[1]: Entering directory '/home/nockk/devops/terraform/azure-infra/platform_tooling'
+cd /home/nockk/devops/terraform/azure-infra/terraform/environments/dev && terraform validate
+Success! The configuration is valid.
+
+cd /home/nockk/devops/terraform/azure-infra/terraform/environments/dev && terraform plan -out=tfplan.binary
+Acquiring state lock. This may take a few moments...
+
+Planning failed. Terraform encountered an error while generating this plan.
+
+╷
+│ Error: Encountered an error whilst ensuring Resource Providers are registered.
+│ Terraform automatically attempts to register the Azure Resource Providers it supports, to
+│ ensure it is able to provision resources.
+│ If you don't have permission to register Resource Providers you may wish to disable this
+│ functionality by adding the following to the Provider block:
+│
+│ provider "azurerm" {
+│   resource_provider_registrations = "none"
+│ }
+│
+│ Please note that if you opt out of Resource Provider Registration and Terraform tries
+│ to provision a resource from a Resource Provider which is unregistered, then the errors
+│ may appear misleading - for example:
+│
+│ > API version 2019-XX-XX was not found for Microsoft.Foo
+│
+│ Could suggest that the Resource Provider "Microsoft.Foo" requires registration, but
+│ this could also indicate that this Azure Region doesn't support this API version.
+│
+│ More information on the "resource_provider_registrations" property can be found here:
+│ https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs#resource-provider-registrations
+│
+│ Encountered the following errors:
+│
+│ registering resource provider "microsoft.insights": Post "https://management.azure.com/subscriptions/287a515a-ff1b-4ba2-9225-5ec7b6727322/providers/microsoft.insights/register?api-version=2022-09-01": HTTP response was nil; connection may have been reset
+│ registering resource provider "Microsoft.DevTestLab": Post "htt
+
+cd /home/nockk/devops/terraform/azure-infra/terraform/environments/dev && terraform validate
+Success! The configuration is valid.
+
+cd /home/nockk/devops/terraform/azure-infra/terraform/environments/dev && terraform plan -out=tfplan.binary
+Acquiring state lock. This may take a few moments...
+╷
+│ Error: Error acquiring the state lock
+│
+│ Error message: state blob is already locked
+│ Lock Info:
+│   ID:        48a2071d-048a-a46b-4405-b9e1590a2b83
+│   Path:      tfstate/dev.tfstate
+│   Operation: OperationTypePlan
+│   Who:       nockk@DESKTOP-8B1UC26
+│   Version:   1.15.3
+│   Created:   2026-07-18 10:44:01.905378623 +0000 UTC
+│   Info:
+│
+│
+│ Terraform acquires a state lock to protect the state from being written
+│ by multiple users at the same time. Please resolve the issue above and try
+│ again. For most commands, you can disable locking with the "-lock=false"
+│ flag, but this is not recommended.
+╵
+make[1]: *** [Makefile:86: plan] Error 1
+make[1]: Leaving directory '/home/nockk/devops/terraform/azure-infra/platform_tooling'
+make: *** [Makefile:4: plan] Error 2
