@@ -31,13 +31,11 @@ variable "resource_computed_names" {
   description = "Enterprise resource naming catalogue."
 
   type = object({
-    virtual_network   = string
-    public_subnet     = string
-    private_subnet    = string
-    management_subnet = string
-    public_nsg        = string
-    private_nsg       = string
-    management_nsg    = string
+    resource_group          = string
+    virtual_network         = string
+    subnets                 = map(string)
+    network_security_groups = map(string)
+    route_tables            = map(string)
   })
 }
 
@@ -50,7 +48,6 @@ variable "network" {
     }))
 
     network_security_groups = map(object({
-
       rules = map(object({
         priority  = number
         direction = string
@@ -71,7 +68,6 @@ variable "network" {
         next_hop_type  = string
       }))
     }))
-
   })
 
 }
