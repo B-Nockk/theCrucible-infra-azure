@@ -50,3 +50,17 @@ output "network_security_group_names" {
     name => nsg.name
   }
 }
+
+output "route_table_ids" {
+  value = {
+    for name, route_table in azurerm_route_table.this :
+    name => route_table.id
+  }
+}
+
+output "route_table_names" {
+  value = {
+    for name, route_table in azurerm_route_table.this :
+    name => route_table.name
+  }
+}
