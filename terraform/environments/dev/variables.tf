@@ -1,7 +1,7 @@
 # terraform/environments/dev/variables.tf
 
 # ============================== ==============================
-# 1. Common Variables
+# Common Variables
 # ============================== ==============================
 
 variable "project_name" {
@@ -20,7 +20,7 @@ variable "project_owner_email" {
 }
 
 # ============================== ==============================
-# 2. Server Variables
+# Server Variables
 # ============================== ==============================
 
 variable "region_short" {
@@ -29,7 +29,7 @@ variable "region_short" {
 }
 
 # ============================== ==============================
-# 3. Environment Variables
+# Environment Variables
 # ============================== ==============================
 
 variable "environment" {
@@ -56,10 +56,43 @@ variable "azure_region" {
 }
 
 # ============================== ==============================
-# 4. Environment Variables
+# Network Variables
 # ============================== ==============================
 
-variable "address_space" {
-  description = "VNet CIDR block (Primary VNet address space.)"
-  type        = list(string)
+# variable "address_space" {
+#   description = "VNet CIDR block (Primary VNet address space.)"
+#   type        = list(string)
+# }
+
+# terraform/environments/dev/variables.tf
+variable "network" {
+  description = "Complete enterprise network configuration."
+
+  type = object({
+
+    address_space = list(string)
+
+    subnets = map(object({
+      address_prefix = string
+    }))
+
+    network_security_groups = map(object({
+
+      rules = map(object({
+
+        priority  = number
+        direction = string
+        access    = string
+        protocol  = string
+
+        source_port_range      = string
+        destination_port_range = string
+
+        source_address_prefix      = string
+        destination_address_prefix = string
+
+      }))
+    }))
+
+  })
 }
