@@ -18,6 +18,7 @@ locals {
     managed_identity        = "mi"
     public_ip               = "pip"
     load_balancer           = "lb"
+    route_table             = "rt"
   }
 
   # naming_prefix = join("-", [

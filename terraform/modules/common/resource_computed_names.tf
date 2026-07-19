@@ -58,4 +58,25 @@ locals {
 
   }
 
+  route_tables = {
+
+    public = join("-", [
+      local.resource_type_token.route_table,
+      "public",
+      local.resource_identifier
+    ])
+
+    private = join("-", [
+      local.resource_type_token.route_table,
+      "private",
+      local.resource_identifier
+    ])
+
+    management = join("-", [
+      local.resource_type_token.route_table,
+      "management",
+      local.resource_identifier
+    ])
+  }
+
 }

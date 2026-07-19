@@ -64,6 +64,14 @@ variable "network" {
         destination_address_prefix = string
       }))
     }))
+
+    route_tables = map(object({
+      routes = map(object({
+        address_prefix = string
+        next_hop_type  = string
+      }))
+    }))
+
   })
 
 }
