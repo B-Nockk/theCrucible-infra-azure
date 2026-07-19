@@ -7,3 +7,19 @@ resource "azurerm_virtual_network" "this" {
   address_space       = var.address_space
   tags                = var.common_tags
 }
+resource "azurerm_subnet" "this" {
+
+  for_each = var.network.subnets
+
+  name = lookup(
+    local.resource_names,
+    "${each.key}_subnet"
+  )
+
+  resource_group_name  = var.resource_group_name
+  virtual_network_name = azurerm_virtual_network.this.name
+
+  address_prefixes = [
+    each.value.address_prefix
+  ]
+}
