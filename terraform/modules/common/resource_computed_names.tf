@@ -50,6 +50,12 @@ locals {
       local.resource_identifier
     ])
 
+    management_nsg = join("-", [
+      local.resource_type_token.network_security_group,
+      "management",
+      local.resource_identifier
+    ])
+
   }
 
 }

@@ -4,7 +4,7 @@ resource "azurerm_virtual_network" "this" {
   name                = var.resource_computed_names.virtual_network
   location            = var.location
   resource_group_name = var.resource_group_name
-  address_space       = var.address_space
+  address_space       = var.network.address_space
   tags                = var.common_tags
 }
 resource "azurerm_subnet" "this" {
@@ -12,7 +12,7 @@ resource "azurerm_subnet" "this" {
   for_each = var.network.subnets
 
   name = lookup(
-    local.resource_names,
+    var.resource_computed_names,
     "${each.key}_subnet"
   )
 
@@ -28,7 +28,7 @@ resource "azurerm_network_security_group" "this" {
   for_each = var.network.network_security_groups
 
   name = lookup(
-    local.resource_names,
+    var.resource_computed_names,
     "${each.key}_nsg"
   )
   location            = var.location

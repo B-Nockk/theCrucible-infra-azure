@@ -59,17 +59,40 @@ variable "azure_region" {
 # Network Variables
 # ============================== ==============================
 
-variable "address_space" {
-  description = "VNet CIDR block (Primary VNet address space.)"
-  type        = list(string)
-}
+# variable "address_space" {
+#   description = "VNet CIDR block (Primary VNet address space.)"
+#   type        = list(string)
+# }
 
+# terraform/environments/dev/variables.tf
 variable "network" {
+  description = "Complete enterprise network configuration."
+
   type = object({
+
     address_space = list(string)
+
     subnets = map(object({
       address_prefix = string
     }))
-    description = "The corporate network layout specifying the core address spaces and isolated subnet scopes."
+
+    network_security_groups = map(object({
+
+      rules = map(object({
+
+        priority  = number
+        direction = string
+        access    = string
+        protocol  = string
+
+        source_port_range      = string
+        destination_port_range = string
+
+        source_address_prefix      = string
+        destination_address_prefix = string
+
+      }))
+    }))
+
   })
 }
