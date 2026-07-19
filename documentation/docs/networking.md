@@ -1,0 +1,21 @@
+# Networking
+
+- The current example deploys one VNet with three subnets:
+  - public
+  - private
+  - management
+- Address space:
+  - 10.10.0.0/16
+- Subnet ranges:
+  - public: 10.10.1.0/24
+  - private: 10.10.2.0/24
+  - management: 10.10.3.0/24
+- Security model:
+  - public NSG allows inbound HTTPS and SSH
+  - private and management NSGs are empty by default
+- Routing model:
+  - public route table sends 0.0.0.0/0 to Internet
+  - private and management route tables are empty by default
+- Design intent:
+  - keep public ingress isolated
+  - leave private and management paths controlled by future policy
