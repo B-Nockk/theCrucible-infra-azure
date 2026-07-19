@@ -47,5 +47,8 @@ variable "network" {
     subnets = map(object({
       address_prefix = string
     }))
+    network_security_groups = map(object({
+      # security groups
+    }))
   })
 }

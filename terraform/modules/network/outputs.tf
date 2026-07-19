@@ -36,3 +36,17 @@ output "subnet_names" {
     subnet_name => subnet.name
   }
 }
+
+output "network_security_group_ids" {
+  value = {
+    for name, nsg in azurerm_network_security_group.this :
+    name => nsg.id
+  }
+}
+
+output "network_security_group_names" {
+  value = {
+    for name, nsg in azurerm_network_security_group.this :
+    name => nsg.name
+  }
+}

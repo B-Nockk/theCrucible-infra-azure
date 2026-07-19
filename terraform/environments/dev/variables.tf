@@ -1,7 +1,7 @@
 # terraform/environments/dev/variables.tf
 
 # ============================== ==============================
-# 1. Common Variables
+# Common Variables
 # ============================== ==============================
 
 variable "project_name" {
@@ -20,7 +20,7 @@ variable "project_owner_email" {
 }
 
 # ============================== ==============================
-# 2. Server Variables
+# Server Variables
 # ============================== ==============================
 
 variable "region_short" {
@@ -29,7 +29,7 @@ variable "region_short" {
 }
 
 # ============================== ==============================
-# 3. Environment Variables
+# Environment Variables
 # ============================== ==============================
 
 variable "environment" {
@@ -56,7 +56,7 @@ variable "azure_region" {
 }
 
 # ============================== ==============================
-# 4. Environment Variables
+# Network Variables
 # ============================== ==============================
 
 variable "address_space" {
@@ -70,6 +70,6 @@ variable "network" {
     subnets = map(object({
       address_prefix = string
     }))
+    description = "The corporate network layout specifying the core address spaces and isolated subnet scopes."
   })
-  description = "The corporate network layout specifying the core address spaces and isolated subnet scopes."
 }

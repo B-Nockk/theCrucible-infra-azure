@@ -23,3 +23,23 @@ resource "azurerm_subnet" "this" {
     each.value.address_prefix
   ]
 }
+
+resource "azurerm_network_security_group" "this" {
+  for_each = var.network.network_security_groups
+
+  name = lookup(
+    local.resource_names,
+    "${each.key}_nsg"
+  )
+  location            = var.location
+  resource_group_name = var.resource_group_name
+  tags                = var.common_tags
+}
+
+resource "azurerm_subnet_network_security_group_association" "this" {
+  for_each  = azurerm_subnet.this
+  subnet_id = each.value.id
+  network_security_group_id = azurerm_network_security_group.this[
+    each.key
+  ].id
+}
