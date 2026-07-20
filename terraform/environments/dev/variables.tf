@@ -113,3 +113,16 @@ variable "identity" {
     }))
   })
 }
+
+# ============================== ==============================
+# Identity Variables
+# ============================== ==============================
+
+variable "compute" {
+  description = "Compute platform configuration."
+  type = object({
+    vm_size          = string
+    admin_username   = string
+    enable_public_ip = bool
+  })
+}
