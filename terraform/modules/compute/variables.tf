@@ -32,17 +32,17 @@ variable "subnet_ids" {
 ############################################################
 
 variable "compute" {
-  description = "Compute configuration."
-
+  description = "Enterprise compute configuration."
   type = object({
     instances = map(object({
-
+      vm_size               = string
+      admin_username        = string
       subnet                = string
       private_ip_allocation = string
+      enable_public_ip      = bool
     }))
   })
 }
-
 ############################################################
 # Naming & identity
 ############################################################
