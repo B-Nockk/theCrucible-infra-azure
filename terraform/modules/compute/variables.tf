@@ -1,3 +1,4 @@
+# terraform/modules/compute/variables.tf
 ############################################################
 # Platform Context
 ############################################################
@@ -21,18 +22,25 @@ variable "common_tags" {
 # Network
 ############################################################
 
-variable "subnet_id" {
-  description = "Target subnet for the VM."
-  type        = string
+variable "subnet_ids" {
+  description = "Subnet IDs keyed by subnet name."
+  type        = map(string)
 }
 
 ############################################################
-# Identity
+# Compute
 ############################################################
 
-variable "managed_identity_id" {
-  description = "User Assigned Managed Identity."
-  type        = string
+variable "compute" {
+  description = "Compute configuration."
+
+  type = object({
+    instances = map(object({
+
+      subnet                = string
+      private_ip_allocation = string
+    }))
+  })
 }
 
 ############################################################
@@ -41,10 +49,7 @@ variable "managed_identity_id" {
 
 variable "resource_computed_names" {
   description = "Enterprise naming catalogue."
-
   type = object({
-    linux_virtual_machine = string
-    network_interface     = string
-    public_ip             = string
+    network_interfaces = map(string)
   })
 }

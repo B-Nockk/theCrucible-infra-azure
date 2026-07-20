@@ -100,6 +100,14 @@ locals {
       local.resource_type_token.public_ip,
       local.resource_identifier
     ])
+
+    network_interfaces = {
+      app = join("-", [
+        local.resource_type_token.network_interface,
+        "app",
+        local.resource_identifier
+      ])
+    }
   }
 
 }
