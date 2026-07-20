@@ -1,38 +1,50 @@
-# modules/compute/variables.tf
+############################################################
+# Platform Context
+############################################################
 
-# ============================== ==============================
-# 1. Common Variables
-# ============================== ==============================
-variable "project_name" {
+variable "resource_group_name" {
+  description = "Target resource group."
   type        = string
-  description = "project title"
 }
 
-variable "project_owner" {
+variable "location" {
+  description = "Azure region."
   type        = string
-  description = "name of project owner"
 }
 
-variable "project_owner_email" {
-  type        = string
-  description = "email with which to contact project owner"
+variable "common_tags" {
+  description = "Platform standard tags."
+  type        = map(string)
 }
 
-# ============================== ==============================
-# 2. Compute Variables
-# ============================== ==============================
+############################################################
+# Network
+############################################################
 
-variable "vm" {
+variable "subnet_id" {
+  description = "Target subnet for the VM."
   type        = string
-  description = "type of virtual machine to provision"
 }
 
-variable "image_sku" {
+############################################################
+# Identity
+############################################################
+
+variable "managed_identity_id" {
+  description = "User Assigned Managed Identity."
   type        = string
-  description = "todo"
 }
 
-variable "admin_username" {
-  type        = string
-  description = "provisioned compute admin"
+############################################################
+# Naming
+############################################################
+
+variable "resource_computed_names" {
+  description = "Enterprise naming catalogue."
+
+  type = object({
+    linux_virtual_machine = string
+    network_interface     = string
+    public_ip             = string
+  })
 }
