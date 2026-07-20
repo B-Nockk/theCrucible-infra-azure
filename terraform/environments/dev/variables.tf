@@ -100,3 +100,16 @@ variable "network" {
   })
 
 }
+
+# ============================== ==============================
+# Identity Variables
+# ============================== ==============================
+variable "identity" {
+  description = "Managed identity configuration."
+  type = object({
+    role_assignments = map(object({
+      role_definition_name = string
+      scope                = string
+    }))
+  })
+}
