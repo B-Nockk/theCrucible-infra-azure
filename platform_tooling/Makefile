@@ -88,10 +88,14 @@ init:
 		$(ENV_DIR) \
 		$(BACKEND_CONFIG)
 
-plan:
+ssh-key:
+# 	@./scripts/generate-ssh-key.sh
+	@bash $(SCRIPT_DIR)/generate-ssh-key.sh
+
+plan: ssh-key
 	cd $(ENV_DIR) && $(TF) plan -out=$(PLAN)
 
-apply:
+apply: ssh-key
 	cd $(ENV_DIR) && $(TF) apply $(PLAN)
 
 destroy:

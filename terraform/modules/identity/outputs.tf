@@ -19,3 +19,21 @@ output "name" {
   description = "Managed identity name"
   value       = azurerm_user_assigned_identity.this.name
 }
+
+output "managed_identity_ids" {
+  description = "Managed Identity IDs."
+
+  value = {
+    for name, identity in azurerm_user_assigned_identity.this :
+    name => identity.id
+  }
+}
+
+output "managed_identity_names" {
+  description = "Managed Identity names."
+
+  value = {
+    for name, identity in azurerm_user_assigned_identity.this :
+    name => identity.name
+  }
+}

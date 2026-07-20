@@ -44,12 +44,24 @@ variable "compute" {
 }
 
 ############################################################
-# Naming
+# Naming & identity
 ############################################################
 
 variable "resource_computed_names" {
   description = "Enterprise naming catalogue."
   type = object({
-    network_interfaces = map(string)
+    linux_virtual_machines = map(string)
+    network_interfaces     = map(string)
+    public_ips             = map(string)
   })
+}
+
+variable "ssh_public_key_path" {
+  description = "Path to the SSH public key."
+  type        = string
+}
+
+variable "managed_identity_ids" {
+  description = "Managed Identity IDs."
+  type        = map(string)
 }

@@ -1,0 +1,13 @@
+# terraform/modules/compute/cloud_init/app.yml
+
+package_update: true
+package_upgrade: true
+
+packages:
+  - curl
+  - git
+  - unzip
+  - jq
+
+runcmd:
+  - echo "Provisioned by Terraform" > /etc/motd
