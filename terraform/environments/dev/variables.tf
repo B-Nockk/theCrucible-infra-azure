@@ -113,3 +113,21 @@ variable "identity" {
     }))
   })
 }
+
+# ============================== ==============================
+# Identity Variables
+# ============================== ==============================
+
+variable "compute" {
+  description = "Compute platform configuration."
+  type = object({
+    vm_size        = string
+    admin_username = string
+
+    instances = map(object({
+      subnet                = string
+      private_ip_allocation = string
+    }))
+  })
+
+}

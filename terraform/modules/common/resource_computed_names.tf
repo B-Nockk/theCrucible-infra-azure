@@ -85,6 +85,29 @@ locals {
       local.resource_type_token.managed_identity,
       local.resource_identifier
     ])
+
+    linux_virtual_machine = join("-", [
+      local.resource_type_token.linux_virtual_machine,
+      local.resource_identifier
+    ])
+
+    network_interface = (join("-", [
+      local.resource_type_token.network_interface,
+      local.resource_identifier
+    ]))
+
+    public_ip = join("-", [
+      local.resource_type_token.public_ip,
+      local.resource_identifier
+    ])
+
+    network_interfaces = {
+      app = join("-", [
+        local.resource_type_token.network_interface,
+        "app",
+        local.resource_identifier
+      ])
+    }
   }
 
 }

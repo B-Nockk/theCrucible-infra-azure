@@ -26,9 +26,8 @@ module "network" {
   resource_computed_names = module.common.resource_computed_names
   location                = module.resource_group.location
   resource_group_name     = module.resource_group.name
-  # address_space           = var.network.address_space
-  common_tags = module.common.common_tags
-  network     = var.network
+  common_tags             = module.common.common_tags
+  network                 = var.network
 }
 
 module "identity" {
@@ -41,4 +40,15 @@ module "identity" {
   }
 
   role_assignments = var.identity.role_assignments
+}
+
+module "compute" {
+  source = "../../modules/compute"
+
+  compute                 = var.compute
+  location                = module.resource_group.location
+  resource_group_name     = module.resource_group.name
+  subnet_ids              = module.network.subnet_ids
+  common_tags             = module.common.common_tags
+  resource_computed_names = module.common.resource_computed_names
 }

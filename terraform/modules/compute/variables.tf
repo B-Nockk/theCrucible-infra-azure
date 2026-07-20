@@ -1,38 +1,55 @@
-# modules/compute/variables.tf
+# terraform/modules/compute/variables.tf
+############################################################
+# Platform Context
+############################################################
 
-# ============================== ==============================
-# 1. Common Variables
-# ============================== ==============================
-variable "project_name" {
+variable "resource_group_name" {
+  description = "Target resource group."
   type        = string
-  description = "project title"
 }
 
-variable "project_owner" {
+variable "location" {
+  description = "Azure region."
   type        = string
-  description = "name of project owner"
 }
 
-variable "project_owner_email" {
-  type        = string
-  description = "email with which to contact project owner"
+variable "common_tags" {
+  description = "Platform standard tags."
+  type        = map(string)
 }
 
-# ============================== ==============================
-# 2. Compute Variables
-# ============================== ==============================
+############################################################
+# Network
+############################################################
 
-variable "vm" {
-  type        = string
-  description = "type of virtual machine to provision"
+variable "subnet_ids" {
+  description = "Subnet IDs keyed by subnet name."
+  type        = map(string)
 }
 
-variable "image_sku" {
-  type        = string
-  description = "todo"
+############################################################
+# Compute
+############################################################
+
+variable "compute" {
+  description = "Compute configuration."
+
+  type = object({
+    instances = map(object({
+
+      subnet                = string
+      private_ip_allocation = string
+    }))
+  })
 }
 
-variable "admin_username" {
-  type        = string
-  description = "provisioned compute admin"
+############################################################
+# Naming
+############################################################
+
+variable "resource_computed_names" {
+  description = "Enterprise naming catalogue."
+  type = object({
+    network_interfaces = map(string)
+  })
 }
