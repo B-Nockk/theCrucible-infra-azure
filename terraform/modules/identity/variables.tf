@@ -46,13 +46,15 @@ variable "role_assignments" {
 
 
 variable "identity" {
-  description = "Enterprise identity configuration."
+
+  description = "Identity configuration."
   type = object({
-    identities = map(object({
-      role_assignments = map(object({
-        scope                = string
-        role_definition_name = string
-      }))
+    managed_identities = map(object({}))
+
+    role_assignments = map(object({
+      scope                = string
+      role_definition_name = string
+      identity             = string
     }))
   })
 }
