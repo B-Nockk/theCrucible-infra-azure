@@ -39,4 +39,6 @@ module "identity" {
   resource_computed_names = {
     managed_identity = module.common.resource_computed_names.managed_identity
   }
+
+  role_assignments = var.identity.role_assignments
 }
