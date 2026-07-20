@@ -27,7 +27,7 @@ variable "resource_computed_names" {
   description = "Enterprise naming catalogue."
 
   type = object({
-    managed_identity = string
+    managed_identities = map(string)
   })
 }
 
@@ -37,14 +37,24 @@ variable "resource_computed_names" {
 
 variable "role_assignments" {
   description = "Azure RBAC assignments for the managed identity."
-
   type = map(object({
-
     role_definition_name = string
-
-    scope = string
-
+    scope                = string
   }))
-
   default = {}
+}
+
+
+variable "identity" {
+
+  description = "Identity configuration."
+  type = object({
+    managed_identities = map(object({}))
+
+    role_assignments = map(object({
+      scope                = string
+      role_definition_name = string
+      identity             = string
+    }))
+  })
 }

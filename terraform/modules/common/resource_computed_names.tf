@@ -80,30 +80,33 @@ locals {
       ])
     }
 
-    # managed identity
-    managed_identity = join("-", [
-      local.resource_type_token.managed_identity,
-      local.resource_identifier
-    ])
+    managed_identities = {
+      app = join("-", [
+        local.resource_type_token.managed_identity,
+        "app",
+        local.resource_identifier
+      ])
+    }
 
-    linux_virtual_machine = join("-", [
-      local.resource_type_token.linux_virtual_machine,
-      local.resource_identifier
-    ])
-
-    network_interface = (join("-", [
-      local.resource_type_token.network_interface,
-      local.resource_identifier
-    ]))
-
-    public_ip = join("-", [
-      local.resource_type_token.public_ip,
-      local.resource_identifier
-    ])
+    linux_virtual_machines = {
+      app = join("-", [
+        local.resource_type_token.linux_virtual_machine,
+        "app",
+        local.resource_identifier
+      ])
+    }
 
     network_interfaces = {
       app = join("-", [
         local.resource_type_token.network_interface,
+        "app",
+        local.resource_identifier
+      ])
+    }
+
+    public_ips = {
+      app = join("-", [
+        local.resource_type_token.public_ip,
         "app",
         local.resource_identifier
       ])

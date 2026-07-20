@@ -104,30 +104,39 @@ variable "network" {
 # ============================== ==============================
 # Identity Variables
 # ============================== ==============================
+
 variable "identity" {
-  description = "Managed identity configuration."
+
+  description = "Identity configuration."
   type = object({
+    managed_identities = map(object({}))
+
     role_assignments = map(object({
-      role_definition_name = string
       scope                = string
+      role_definition_name = string
+      identity             = string
     }))
   })
 }
 
 # ============================== ==============================
-# Identity Variables
+# Compute Variables
 # ============================== ==============================
 
 variable "compute" {
-  description = "Compute platform configuration."
+  description = "Enterprise compute configuration."
   type = object({
-    vm_size        = string
-    admin_username = string
-
     instances = map(object({
+      vm_size               = string
+      admin_username        = string
       subnet                = string
       private_ip_allocation = string
+      enable_public_ip      = bool
     }))
   })
+}
 
+variable "ssh_public_key_path" {
+  type        = string
+  description = "Path to the SSH public key."
 }

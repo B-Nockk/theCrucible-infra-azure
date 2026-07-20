@@ -1,7 +1,8 @@
-# terraform/modules/identity/main.tf
-
 resource "azurerm_user_assigned_identity" "this" {
-  name                = var.resource_computed_names.managed_identity
+
+  for_each = var.identity.managed_identities
+
+  name                = lookup(var.resource_computed_names.managed_identities, each.key)
   resource_group_name = var.resource_group_name
   location            = var.location
 
@@ -9,8 +10,13 @@ resource "azurerm_user_assigned_identity" "this" {
 }
 
 resource "azurerm_role_assignment" "this" {
-  for_each             = var.role_assignments
+
+  for_each = var.identity.role_assignments
+
   scope                = each.value.scope
   role_definition_name = each.value.role_definition_name
-  principal_id         = azurerm_user_assigned_identity.this.principal_id
+
+  principal_id = azurerm_user_assigned_identity.this[
+    each.value.identity
+  ].principal_id
 }

@@ -36,19 +36,20 @@ module "identity" {
   location            = module.resource_group.location
   common_tags         = module.common.common_tags
   resource_computed_names = {
-    managed_identity = module.common.resource_computed_names.managed_identity
+    managed_identities = module.common.resource_computed_names.managed_identities
   }
 
-  role_assignments = var.identity.role_assignments
+  identity = var.identity
 }
 
 module "compute" {
-  source = "../../modules/compute"
-
+  source                  = "../../modules/compute"
   compute                 = var.compute
   location                = module.resource_group.location
   resource_group_name     = module.resource_group.name
   subnet_ids              = module.network.subnet_ids
+  managed_identity_ids    = module.identity.managed_identity_ids
+  ssh_public_key_path     = var.ssh_public_key_path
   common_tags             = module.common.common_tags
   resource_computed_names = module.common.resource_computed_names
 }
