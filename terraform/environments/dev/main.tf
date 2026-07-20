@@ -30,3 +30,13 @@ module "network" {
   common_tags = module.common.common_tags
   network     = var.network
 }
+
+module "identity" {
+  source              = "../../modules/identity/"
+  resource_group_name = module.resource_group.name
+  location            = module.resource_group.location
+  common_tags         = module.common.common_tags
+  resource_computed_names = {
+    managed_identity = module.common.resource_computed_names.managed_identity
+  }
+}

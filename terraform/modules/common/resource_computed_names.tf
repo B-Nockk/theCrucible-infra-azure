@@ -79,6 +79,12 @@ locals {
         local.resource_identifier
       ])
     }
+
+    # managed identity
+    managed_identity = join("-", [
+      local.resource_type_token.managed_identity,
+      local.resource_identifier
+    ])
   }
 
 }
