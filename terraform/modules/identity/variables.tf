@@ -35,14 +35,14 @@ variable "resource_computed_names" {
 # Role Assignments
 ############################################################
 
-variable "role_assignments" {
-  description = "Azure RBAC assignments for the managed identity."
-  type = map(object({
-    role_definition_name = string
-    scope                = string
-  }))
-  default = {}
-}
+# variable "role_assignments" {
+#   description = "Azure RBAC assignments for the managed identity."
+#   type = map(object({
+#     role_definition_name = string
+#     scope_type           = string
+#   }))
+#   default = {}
+# }
 
 
 variable "identity" {
@@ -52,9 +52,14 @@ variable "identity" {
     managed_identities = map(object({}))
 
     role_assignments = map(object({
-      scope                = string
+      scope_type           = string
       role_definition_name = string
       identity             = string
     }))
   })
+}
+
+variable "subscription_id" {
+  description = "Azure Subscription ID."
+  type        = string
 }

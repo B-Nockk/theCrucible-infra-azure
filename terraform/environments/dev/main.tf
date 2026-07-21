@@ -10,6 +10,8 @@ module "common" {
   region_short        = var.region_short
 }
 
+data "azurerm_client_config" "current" {}
+
 module "resource_group" {
   source = "../../modules/resource_group"
 
@@ -39,7 +41,8 @@ module "identity" {
     managed_identities = module.common.resource_computed_names.managed_identities
   }
 
-  identity = var.identity
+  subscription_id = data.azurerm_client_config.current.subscription_id
+  identity        = var.identity
 }
 
 module "compute" {
